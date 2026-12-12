@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light only">
+<title>บุญญา พยากรณ์ | BUNYA TAROT</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><text y=%2252%22 font-size=%2252%22>🔮</text></svg>">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Prompt','Noto Sans Thai',Tahoma,sans-serif;-webkit-tap-highlight-color:transparent}
+html,body{background:#fce8ef!important;color:#4a2c38!important;min-height:100vh}
+body{background:linear-gradient(180deg,#fff5f8,#fce8ef 50%,#f9dce6)!important;padding:18px 14px 54px;display:flex;justify-content:center}
+.wrap{width:100%;max-width:460px;display:flex;flex-direction:column;gap:16px}
+.head{background:linear-gradient(145deg,#fce2ec,#fff7fa);border:1.5px solid #f3c6d8;border-radius:26px;padding:22px 16px;text-align:center;box-shadow:0 10px 28px rgba(217,107,150,.14);position:relative}
+.logo{width:130px;height:130px;margin:0 auto 10px;border-radius:50%;padding:4px;background:linear-gradient(135deg,#e5c377,#f7d9e5,#c59b47);overflow:hidden}
+.logo img{width:100%;height:100%;object-fit:cover;border-radius:50%;background:#fdf0f5}
+h1{font-size:1.3rem;color:#9e3d65}
+.sub{font-size:.82rem;color:#c59b47;font-weight:500}
+.card{background:#ffffff;border:1.5px solid #f3c6d8;border-radius:24px;padding:18px 16px;box-shadow:0 10px 28px rgba(217,107,150,.12)}
+.ch{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.ct{font-size:1rem;font-weight:600;color:#9e3d65}
+.pill{font-size:.74rem;padding:4px 11px;border-radius:99px;background:#fdf0f5;color:#9e3d65;border:1px solid #f3c6d8;font-weight:500}
+.pill.g{background:#fbf5e6;color:#966f22;border-color:#e6cfa0}
+.list{display:flex;flex-direction:column;gap:8px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff9fb;border:1px solid #f7d9e5;border-radius:14px;padding:10px 12px;font-size:.86rem}
+.row.rule{justify-content:flex-start;align-items:flex-start}
+.num{min-width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#e884ab,#d96b96);color:#fff;font-size:.78rem;font-weight:600;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.note{margin-top:10px;text-align:center;font-size:.82rem;color:#9e3d65;background:#fdf0f5;padding:8px;border-radius:12px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btn-opt,.day,.tp{user-select:none;-webkit-user-select:none;cursor:pointer;transition:.2s}
+.btn-opt{background:#fff;border:1.5px solid #f3c6d8;border-radius:16px;padding:12px 6px;text-align:center}
+.btn-opt.active{background:linear-gradient(145deg,#ffeaf2,#fff7ea);border-color:#c59b47;box-shadow:0 5px 14px rgba(197,155,71,.2);transform:translateY(-1px)}
+.btn-opt .pr{font-size:1.1rem;font-weight:700;color:#9e3d65;margin-top:2px}
+.btn-opt.active .pr{color:#b0822b}
+.lbl{font-size:.84rem;font-weight:600;color:#9e3d65;margin:12px 0 6px;display:block}
+.scroll{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.scroll::-webkit-scrollbar{display:none}
+.day{min-width:78px;padding:9px 8px;border-radius:14px;border:1.5px solid #f3c6d8;background:#fff;text-align:center;flex-shrink:0}
+.day.off{background:#f4eef0;border-color:#e5d8dd;color:#a8959d;cursor:not-allowed}
+.day.active{background:linear-gradient(135deg,#e884ab,#d96b96);border-color:#d96b96;color:#fff}
+.tp{padding:10px 4px;border-radius:12px;border:1.5px solid #f3c6d8;background:#fff;font-size:.82rem;text-align:center;color:#4a2c38}
+.tp.active{background:#fbf5e6;border-color:#c59b47;color:#8c6419;font-weight:600}
+input,textarea{width:100%;padding:10px 12px;border-radius:13px;border:1.5px solid #f3c6d8;background:#fffbfc!important;font-size:.9rem;color:#4a2c38!important;outline:none}
+input:focus,textarea:focus{border-color:#d96b96}
+textarea{min-height:80px;resize:vertical}
+.qr{background:#fff9fb;border:1.5px dashed #c59b47;border-radius:16px;padding:14px;text-align:center;margin-top:10px}
+.qr img{width:100%;max-width:220px;border-radius:12px;margin:0 auto 8px;display:block}
+.up{margin-top:12px;border:1.5px dashed #d96b96;background:#fff5f9;border-radius:14px;padding:12px;text-align:center;cursor:pointer;font-size:.85rem;user-select:none}
+.prev{max-width:140px;max-height:180px;border-radius:10px;margin:8px auto 0;display:none}
+.sub-btn{width:100%;padding:14px;border:none;border-radius:99px;background:linear-gradient(135deg,#e884ab,#d96b96 60%,#c59b47);color:#fff;font-size:1rem;font-weight:600;cursor:pointer;box-shadow:0 8px 20px rgba(217,107,150,.35)}
+.modal{position:fixed;inset:0;background:rgba(74,44,56,.6);display:none;align-items:center;justify-content:center;padding:16px;z-index:99;overflow-y:auto}
+.mcard{background:#fff;border:2px solid #c59b47;border-radius:24px;padding:20px;width:100%;max-width:420px;max-height:88vh;overflow-y:auto}
+.tbox{background:#fff9fb;border:1px dashed #d96b96;border-radius:14px;padding:12px;margin:12px 0;font-size:.85rem;line-height:1.6;white-space:pre-line}
+.admin-link{text-align:center;font-size:.76rem;color:#b88a9c;margin-top:6px;cursor:pointer;user-select:none;padding:6px}
+.q-item{background:#fff9fb;border:1.5px solid #f3c6d8;border-radius:16px;padding:12px;margin-bottom:10px;font-size:.84rem;line-height:1.55}
+.q-badge{display:inline-block;padding:2px 9px;border-radius:99px;font-size:.72rem;font-weight:600;margin-bottom:6px}
+.q-wait{background:#fbf5e6;color:#966f22;border:1px solid #e6cfa0}
+.q-done{background:#e7f7ee;color:#1e7e48;border:1px solid #b5e3c8}
+.q-acts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:10px}
+.q-btn{padding:7px 4px;border-radius:10px;border:1px solid #f3c6d8;background:#fff;font-size:.76rem;font-weight:600;cursor:pointer;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <div class="logo"><img src="logo.png" alt="บุญญา พยากรณ์" onerror="this.style.display='none'"></div>
+    <h1>บุญญา พยากรณ์</h1>
+    <div class="sub">✨ BUNYA TAROT ✨</div>
+  </div>
+
+  <div class="card">
+    <div class="ch"><div class="ct">🎁 กติกา</div><span class="pill">ครบ 3 ขั้นตอนพร้อมเปิดไพ่</span></div>
+    <div class="list">
+      <div class="row rule"><span class="num">1</span><div>แจ้งชื่อเล่น + อายุ + สถานะ + พิมพ์คำถามที่อยากรู้ให้ชัดเจน</div></div>
+      <div class="row rule"><span class="num">2</span><div>โอนค่าครูเพื่อเปิดไพ่</div></div>
+      <div class="row rule"><span class="num">3</span><div>ตั้งสมาธิ</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ch"><div class="ct">🗓️ ตารางเปิดรับคิว</div><span class="pill g">จองล่วงหน้าได้ตลอด</span></div>
+    <div class="list">
+      <div class="row"><b>• ศุกร์</b><span>19:00 – 22:00 น.</span></div>
+      <div class="row"><b>• เสาร์</b><span>13:00 – 16:00 / 19:00 – 22:00 น.</span></div>
+      <div class="row"><b>• อาทิตย์</b><span>17:00 – 21:00 น.</span></div>
+      <div class="row"><b>• จันทร์ &amp; พฤหัส</b><span>19:30 – 21:00 น. (จำกัด)</span></div>
+      <div class="row" style="opacity:.75"><b>🌙 อังคาร &amp; พุธ</b><span>ปิดพักร้าน</span></div>
+    </div>
+    <div class="note">💌 ทักจองคิวล่วงหน้าได้ตลอดเลยค่ะ 🔮✨</div>
+  </div>
+
+  <div class="card">
+    <div class="ch"><div class="ct">🔮 เลือกแพ็กเกจ &amp; เวลานัดหมาย</div></div>
+    <div class="g3">
+      <div class="btn-opt active" onclick="setPkg(this,'1 คำถาม','2.5')"><div style="font-size:.8rem">1 คำถาม</div><div class="pr">2.5.-</div></div>
+      <div class="btn-opt" onclick="setPkg(this,'2 คำถาม','5')"><div style="font-size:.8rem">2 คำถาม</div><div class="pr">5.-</div></div>
+      <div class="btn-opt" onclick="setPkg(this,'คำถามเจาะลึก','7')"><div style="font-size:.8rem">คำถามเจาะลึก</div><div class="pr">7.-</div></div>
+    </div>
+    <span class="lbl">เลือกวันที่ต้องการจองคิว</span>
+    <div class="scroll" id="days"></div>
+    <span class="lbl">เลือกช่วงเวลา</span>
+    <div class="g3" id="times"></div>
+  </div>
+
+  <div class="card">
+    <div class="ch"><div class="ct">📝 ข้อมูลสำหรับเปิดไพ่</div></div>
+    <div class="g2" style="grid-template-columns:1.4fr .8fr">
+      <div><label class="lbl" style="margin-top:0">ชื่อเล่น *</label><input id="nick" placeholder="เช่น ใบเตย"></div>
+      <div><label class="lbl" style="margin-top:0">อายุ (ปี) *</label><input id="age" type="number" placeholder="เช่น 24"></div>
+    </div>
+    <label class="lbl">สถานะความสัมพันธ์ *</label>
+    <div class="g3">
+      <div class="tp active st" onclick="setSt(this,'โสด')">โสด</div>
+      <div class="tp st" onclick="setSt(this,'มีคนคุย')">มีคนคุย</div>
+      <div class="tp st" onclick="setSt(this,'มีแฟนแล้ว')">มีแฟนแล้ว</div>
+    </div>
+    <label class="lbl">ช่องทางติดต่อกลับ (LINE / IG / FB) *</label>
+    <input id="contact" placeholder="ระบุไอดีไลน์ หรือชื่อเฟซ/ไอจี">
+    <label class="lbl">พิมพ์คำถามที่อยากรู้ให้ชัดเจน *</label>
+    <textarea id="ques" placeholder="พิมพ์คำถามที่ต้องการเปิดไพ่..."></textarea>
+  </div>
+
+  <div class="card">
+    <div class="ch"><div class="ct">💳 ช่องทางโอนค่าครู</div><span class="pill g" id="topPr">ยอดโอน 2.5.-</span></div>
+    <div class="g2">
+      <div class="tp active pt" onclick="setPay(this,'pp')">PromptPay / ธนาคาร</div>
+      <div class="tp pt" onclick="setPay(this,'tm')">TrueMoney Wallet</div>
+    </div>
+    <div class="qr" id="boxPP">
+      <img src="qr-promptpay.png" alt="QR PromptPay" onerror="this.style.display='none'">
+      <div><b>บุญญพัฒน์ สินเจริญ</b></div>
+      <div style="color:#9e3d65;font-size:.88rem">140-*********-116</div>
+      <div class="pill g" style="display:inline-block;margin-top:6px">ยอดโอน <span class="dPr">2.5</span> บาท</div>
+    </div>
+    <div class="qr" id="boxTM" style="display:none">
+      <img src="qr-truemoney.png" alt="QR TrueMoney" onerror="this.style.display='none'">
+      <div><b>บุญญพัฒน์ สินเจริญ</b></div>
+      <div style="color:#9e3d65;font-size:.88rem">TrueMoney: 09*-***-0116</div>
+      <div class="pill g" style="display:inline-block;margin-top:6px">ยอดโอน <span class="dPr">2.5</span> บาท</div>
+    </div>
+    <div class="up" onclick="document.getElementById('slip').click()">
+      <div id="sName">📎 แตะเพื่อแนบสลิปโอนค่าครู</div>
+      <input type="file" id="slip" accept="image/*" style="display:none" onchange="showSlip(this)">
+      <img id="sPrev" class="prev">
+    </div>
+  </div>
+
+  <button class="sub-btn" onclick="book()">✨ ยืนยันการจองคิวดูดวง ✨</button>
+  <div class="admin-link" onclick="openAdminLogin()">🔒 สำหรับแม่หมอ</div>
+</div>
+
+<!-- Modal สรุปคิวลูกค้า -->
+<div class="modal" id="modal">
+  <div class="mcard">
+    <div style="text-align:center;font-weight:700;color:#9e3d65">🔮 บันทึกข้อมูลจองคิวเรียบร้อย</div>
+    <div style="text-align:center;font-size:.8rem;color:#8a6473;margin-top:4px">คัดลอกข้อความด้านล่างส่งให้แม่หมอพร้อมสลิปนะคะ</div>
+    <div class="tbox" id="tOut"></div>
+    <button class="sub-btn" style="padding:11px;font-size:.92rem" onclick="copyTxt()">📋 คัดลอกข้อความส่งให้แม่หมอ</button>
+    <button class="tp" style="width:100%;margin-top:8px" onclick="document.getElementById('modal').style.display='none'">ปิดหน้าต่าง</button>
+  </div>
+</div>
+
+<!-- Modal ใส่รหัสแอดมิน -->
+<div class="modal" id="loginModal">
+  <div class="mcard" style="max-width:340px;text-align:center">
+    <div style="font-weight:700;color:#9e3d65;font-size:1.05rem">🔐 เข้าสู่ระบบหลังบ้านแม่หมอ</div>
+    <div style="font-size:.8rem;color:#8a6473;margin:6px 0 12px">กรอกรหัสผ่านเพื่อตรวจสอบรายการคิวจอง</div>
+    <input type="password" id="adminPass" placeholder="กรอกรหัสผ่าน" style="text-align:center;letter-spacing:2px;margin-bottom:12px">
+    <button class="sub-btn" style="padding:11px;font-size:.92rem" onclick="checkAdmin()">เข้าสู่ระบบ</button>
+    <button class="tp" style="width:100%;margin-top:8px" onclick="document.getElementById('loginModal').style.display='none'">ยกเลิก</button>
+  </div>
+</div>
+
+<!-- Modal หน้าต่างแอดมิน -->
+<div class="modal" id="adminModal">
+  <div class="mcard">
+    <div class="ch">
+      <div class="ct">👑 หลังบ้านแม่หมอ (<span id="qCount">0</span>)</div>
+      <span class="pill g" style="cursor:pointer" onclick="document.getElementById('adminModal').style.display='none'">ปิด ✕</span>
+    </div>
+    <div style="font-size:.76rem;color:#8a6473;margin-bottom:10px">* แสดงรายการคิวที่บันทึกไว้ในอุปกรณ์นี้</div>
+    <div id="adminList"></div>
+    <button class="tp" style="width:100%;margin-top:6px;color:#b83b5e" onclick="clearAllQueues()">🗑️ ล้างประวัติคิวทั้งหมด</button>
+  </div>
+</div>
+
+<script>
+var pkg="1 คำถาม",pr="2.5",st="โสด",dt="",tm="",slipData="";
+var ADMIN_PIN="0947100116";
+var sch={0:["17:00 น.","18:00 น.","19:00 น.","20:00 น.","21:00 น."],1:["19:30 น.","20:15 น.","21:00 น."],2:[],3:[],4:["19:30 น.","20:15 น.","21:00 น."],5:["19:00 น.","20:00 น.","21:00 น.","22:00 น."],6:["13:00 น.","14:30 น.","16:00 น.","19:00 น.","20:30 น.","22:00 น."]};
+var dn=["อาทิตย์","จันทร์","อังคาร","พุธ","พฤหัสฯ","ศุกร์","เสาร์"],mn=["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."];
+var dEl=document.getElementById("days"),tEl=document.getElementById("times"),now=new Date(),ok=0;
+
+for(var i=0;i<10;i++){
+  (function(idx){
+    var d=new Date(now);d.setDate(now.getDate()+idx);
+    var w=d.getDay(),sl=sch[w],off=!sl.length,ds=d.getDate()+" "+mn[d.getMonth()];
+    var p=document.createElement("div");p.className="day"+(off?" off":"");
+    p.innerHTML='<div style="font-size:.75rem">'+dn[w]+'</div><div style="font-weight:700;font-size:.88rem">'+(off?"ปิดร้าน":ds)+'</div>';
+    if(!off){
+      p.onclick=function(){
+        var all=document.querySelectorAll(".day");for(var j=0;j<all.length;j++)all[j].classList.remove("active");
+        p.classList.add("active");dt=dn[w]+" "+ds;rT(sl);
+      };
+      if(!ok){ok=1;p.classList.add("active");dt=dn[w]+" "+ds;rT(sl);}
+    }
+    dEl.appendChild(p);
+  })(i);
+}
+
+function rT(sl){
+  tEl.innerHTML="";
+  for(var i=0;i<sl.length;i++){
+    (function(t,idx){
+      var b=document.createElement("div");b.className="tp"+(idx===0?" active":"");b.textContent=t;
+      if(idx===0)tm=t;
+      b.onclick=function(){
+        var all=document.querySelectorAll("#times .tp");for(var j=0;j<all.length;j++)all[j].classList.remove("active");
+        b.classList.add("active");tm=t;
+      };
+      tEl.appendChild(b);
+    })(sl[i],i);
+  }
+}
+
+function setPkg(el,p,price){
+  var all=document.querySelectorAll(".btn-opt");for(var i=0;i<all.length;i++)all[i].classList.remove("active");
+  el.classList.add("active");pkg=p;pr=price;
+  document.getElementById("topPr").textContent="ยอดโอน "+pr+".-";
+  var dp=document.querySelectorAll(".dPr");for(var j=0;j<dp.length;j++)dp[j].textContent=pr;
+}
+
+function setSt(el,v){
+  var all=document.querySelectorAll(".st");for(var i=0;i<all.length;i++)all[i].classList.remove("active");
+  el.classList.add("active");st=v;
+}
+
+function setPay(el,m){
+  var all=document.querySelectorAll(".pt");for(var i=0;i<all.length;i++)all[i].classList.remove("active");
+  el.classList.add("active");
+  document.getElementById("boxPP").style.display=m==="pp"?"block":"none";
+  document.getElementById("boxTM").style.display=m==="tm"?"block":"none";
+}
+
+function showSlip(inp){
+  var f=inp.files[0];
+  if(f){
+    document.getElementById("sName").textContent="เลือกสลิปแล้ว: "+f.name;
+    var r=new FileReader();
+    r.onload=function(v){
+      slipData=v.target.result;
+      var im=document.getElementById("sPrev");im.src=slipData;im.style.display="block";
+    };
+    r.readAsDataURL(f);
+  }
+}
+
+function getQueues(){
+  try{return JSON.parse(localStorage.getItem("bunya_queues")||"[]");}catch(e){return[];}
+}
+function saveQueues(arr){
+  try{localStorage.setItem("bunya_queues",JSON.stringify(arr));}catch(e){}
+}
+
+function book(){
+  var n=document.getElementById("nick").value.trim(),a=document.getElementById("age").value.trim(),c=document.getElementById("contact").value.trim(),q=document.getElementById("ques").value.trim();
+  if(!n||!a||!c||!q){alert("กรุณากรอกข้อมูลและคำถามให้ครบถ้วนนะคะ 🔮");return;}
+  var summary="🔮 จองคิวดูดวง | บุญญา พยากรณ์ 🩷🪞\n"
+    +"• แพ็กเกจ: "+pkg+" ("+pr+".-)\n"
+    +"• วัน-เวลา: "+dt+" เวลา "+tm+"\n"
+    +"• ชื่อเล่น: "+n+" (อายุ "+a+" ปี)\n"
+    +"• สถานะ: "+st+"\n"
+    +"• ติดต่อ: "+c+"\n"
+    +"• คำถาม: "+q+"\n"
+    +"✨ โอนค่าครูและตั้งสมาธิเรียบร้อยค่ะ ✨";
+  
+  var list=getQueues();
+  list.unshift({
+    id:Date.now(),
+    createdAt:new Date().toLocaleString("th-TH"),
+    pkg:pkg,pr:pr,dt:dt,tm:tm,nick:n,age:a,st:st,contact:c,ques:q,
+    slip:slipData,
+    done:false
+  });
+  saveQueues(list);
+
+  document.getElementById("tOut").textContent=summary;
+  document.getElementById("modal").style.display="flex";
+}
+
+function copyTxt(){
+  var txt=document.getElementById("tOut").textContent;
+  if(navigator.clipboard){navigator.clipboard.writeText(txt).then(function(){alert("คัดลอกข้อความเรียบร้อย! นำไปส่งในแชทให้แม่หมอได้เลยค่ะ 💌");});}
+  else{alert("กรุณากดค้างที่ข้อความในกรอบเพื่อคัดลอกนะคะ");}
+}
+
+function openAdminLogin(){
+  document.getElementById("adminPass").value="";
+  document.getElementById("loginModal").style.display="flex";
+}
+
+function checkAdmin(){
+  var val=document.getElementById("adminPass").value.trim();
+  if(val===ADMIN_PIN){
+    document.getElementById("loginModal").style.display="none";
+    renderAdmin();
+    document.getElementById("adminModal").style.display="flex";
+  }else{
+    alert("รหัสผ่านไม่ถูกต้องค่ะ");
+  }
+}
+
+function renderAdmin(){
+  var list=getQueues();
+  document.getElementById("qCount").textContent=list.length;
+  var box=document.getElementById("adminList");
+  if(!list.length){
+    box.innerHTML='<div style="text-align:center;padding:24px 10px;color:#8a6473;font-size:.86rem">ยังไม่มีรายการจองคิวเข้ามาค่ะ 🔮</div>';
+    return;
+  }
+  var html="";
+  for(var i=0;i<list.length;i++){
+    var item=list[i];
+    html+='<div class="q-item">';
+    html+='<span class="q-badge '+(item.done?'q-done':'q-wait')+'">'+(item.done?'✅ ดูดวงเสร็จแล้ว':'⏳ รอเปิดไพ่')+'</span>';
+    html+='<div><b>'+item.nick+'</b> (อายุ '+item.age+' ปี • '+item.st+')</div>';
+    html+='<div>📅 <b>'+item.dt+'</b> เวลา <b>'+item.tm+'</b></div>';
+    html+='<div>🔮 แพ็กเกจ: '+item.pkg+' ('+item.pr+'.-)</div>';
+    html+='<div>📱 ติดต่อ: '+item.contact+'</div>';
+    html+='<div style="background:#fff;padding:8px;border-radius:10px;border:1px solid #f7d9e5;margin-top:6px"><b>คำถาม:</b> '+item.ques+'</div>';
+    if(item.slip){
+      html+='<div style="margin-top:8px;text-align:center"><img src="'+item.slip+'" style="max-width:140px;max-height:180px;border-radius:10px;border:1px solid #f3c6d8"></div>';
+    }
+    html+='<div class="q-acts">';
+    html+='<div class="q-btn" style="color:#1e7e48" onclick="toggleDone('+item.id+')">'+(item.done?'↩️ รอดู':'✅ เสร็จแล้ว')+'</div>';
+    html+='<div class="q-btn" style="color:#9e3d65" onclick="copyOne('+item.id+')">📋 คัดลอก</div>';
+    html+='<div class="q-btn" style="color:#b83b5e" onclick="delOne('+item.id+')">🗑️ ลบ</div>';
+    html+='</div></div>';
+  }
+  box.innerHTML=html;
+}
+
+function toggleDone(id){
+  var list=getQueues();
+  for(var i=0;i<list.length;i++){if(list[i].id===id)list[i].done=!list[i].done;}
+  saveQueues(list);renderAdmin();
+}
+
+function copyOne(id){
+  var list=getQueues();
+  for(var i=0;i<list.length;i++){
+    if(list[i].id===id){
+      var x=list[i];
+      var t="🔮 คิวดูดวง: "+x.nick+" ("+x.age+" ปี / "+x.st+")\n"
+        +"• นัด: "+x.dt+" "+x.tm+"\n"
+        +"• แพ็กเกจ: "+x.pkg+" ("+x.pr+".-)\n"
+        +"• ติดต่อ: "+x.contact+"\n"
+        +"• คำถาม: "+x.ques;
+      if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){alert("คัดลอกข้อมูลคิวเรียบร้อยค่ะ");});
+    }
+  }
+}
+
+function delOne(id){
+  if(!confirm("ต้องการลบคิวนี้ใช่ไหมคะ?"))return;
+  var list=getQueues().filter(function(x){return x.id!==id;});
+  saveQueues(list);renderAdmin();
+}
+
+function clearAllQueues(){
+  if(!confirm("ล้างรายการคิวทั้งหมดใช่ไหมคะ?"))return;
+  saveQueues([]);renderAdmin();
+}
+</script>
+
+
+<!-- เอฟเฟกต์เสริม: โลโก้หมุน + การ์ดค่อย ๆ ปรากฏ -->
+<style>
+  @keyframes slowSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* หมุนเฉพาะโลโก้ ไม่กระทบ QR code และรูปสลิป */
+  .logo img {
+    animation: slowSpin 25s linear infinite;
+    transform-origin: center;
+  }
+
+  /* เพิ่ม transition เฉพาะการ์ด */
+  .card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .card:active {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px rgba(217,107,150,.18);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .logo img { animation: none; }
+    .card { transition: none; }
+  }
+</style>
+
+<script>
+  // ให้การ์ดค่อย ๆ ลอยขึ้นมาเมื่อเปิดหน้าเว็บ
+  window.addEventListener('DOMContentLoaded', () => {
+    const cards = document.querySelectorAll('.card');
+    cards.forEach((card, index) => {
+      card.style.opacity = '0';
+      card.style.animation = `fadeInUp 0.6s ease-out ${index * 0.05}s forwards`;
+    });
+  });
+</script>
+
+</body>
+</html>
